@@ -85,6 +85,16 @@ docker compose -f docker-compose.yml -f docker-compose.tunnel.yml logs cloudflar
 
 ສະເພາະທົດສອບ: ໃຊ້ໄດ້ຕອນເຄື່ອງເປີດຢູ່ເທົ່ານັ້ນ, ລິ້ງປ່ຽນທຸກຄັ້ງທີ່ start ໃໝ່, Cloudflare ບໍ່ຮັບປະກັນ uptime. ປິດດ້ວຍ `docker compose -f docker-compose.yml -f docker-compose.tunnel.yml down` (ເພີ່ມ `-v` ເພື່ອລຶບຂໍ້ມູນ).
 
+### ລິ້ງຄົງທີ່: ໜ້າເວັບເທິງ Cloudflare Workers + backend ຜ່ານ tunnel
+
+ໜ້າເວັບຢູ່ທີ່ `https://pos-plc.silavongsone.workers.dev` (repo frontend: `wrangler.jsonc`, `worker.ts`). Worker ສົ່ງ `/api/*` ຕໍ່ໄປຫາ secret `BACKEND_URL` (= ລິ້ງ trycloudflare ຂອງ stack ນີ້) ຈຶ່ງເປັນ origin ດຽວ ບໍ່ມີ CORS ແລະ ລິ້ງ tunnel ປ່ຽນກໍບໍ່ຕ້ອງ build ໃໝ່:
+
+- `deploy/.env`: `DOMAIN=pos-plc.silavongsone.workers.dev` (APP_URL ໃນລິ້ງອີເມວ ແລະ CORS)
+- ຫຼັງ start stack ທຸກເທື່ອ (ລິ້ງ tunnel ປ່ຽນ): `frontend\scripts\cf-backend-url.ps1`
+- deploy ໜ້າເວັບໃໝ່: `frontend\scripts\cf-deploy.ps1` (build ໃນ container Linux ເພາະ OpenNext ສ້າງ symlink ຂອງ pnpm ເທິງ Windows ບໍ່ໄດ້; ໃຊ້ wrangler login ຂອງເຄື່ອງນີ້)
+
+ເຄື່ອງນີ້ຕ້ອງເປີດ Docker ໄວ້ ຖ້າປິດ ໜ້າເວັບຍັງເປີດໄດ້ ແຕ່ API ຕອບ 502.
+
 ## ທົດສອບໃນເຄື່ອງ (ກ່ອນຂຶ້ນ server)
 
 ຕັ້ງ `DOMAIN=localhost` ແລະ `MAIL_TRANSPORT=log` ໃນ `.env` ແລ້ວ `docker compose up -d --build`. Caddy ຈະໃຊ້ certificate ຂອງຕົນເອງສຳລັບ localhost (browser ຈະເຕືອນ — ກົດຜ່ານໄດ້). ລຶບຖິ້ມດ້ວຍ `docker compose down -v` (ລຶບຂໍ້ມູນທັງໝົດ).
