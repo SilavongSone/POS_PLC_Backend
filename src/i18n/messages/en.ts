@@ -46,6 +46,10 @@ export const en: Record<string, string> = {
   BRANCH_LIMITED_ACTOR: 'Only users who can use every branch can do this',
   TAX_RATE_INVALID: 'Choose an active VAT rate',
   FEATURE_NOT_IN_PLAN: 'Your plan does not include {feature}',
+  ASSISTANT_DISABLED: 'The assistant is not set up on this server',
+  ASSISTANT_RATE_LIMITED: 'You have asked the assistant a lot just now; please try again in a few minutes',
+  ASSISTANT_UPSTREAM: 'The assistant could not answer right now; please try again',
+  ASSISTANT_TIMEOUT: 'The assistant took too long to answer; please try again',
   PLAN_LIMIT_REACHED: 'Your plan allows at most {max} ({limit}); {used} in use',
   SUBSCRIPTION_INACTIVE:
     'The subscription has expired; renew it to make changes',
@@ -109,6 +113,7 @@ export const en: Record<string, string> = {
   'feature.stockTransfers': 'stock transfers',
   'feature.advancedReports': 'advanced reports',
   'feature.auditLog': 'audit log',
+  'feature.aiAssistant': 'AI assistant',
   'limit.maxBranches': 'branches',
   'limit.maxRegisters': 'tills',
   'limit.maxUsers': 'users',

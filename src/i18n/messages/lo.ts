@@ -46,6 +46,10 @@ export const lo: Record<string, string> = {
   BRANCH_LIMITED_ACTOR: 'ສະເພາະຜູ້ໃຊ້ທີ່ໃຊ້ໄດ້ທຸກສາຂາເທົ່ານັ້ນທີ່ເຮັດອັນນີ້ໄດ້',
   TAX_RATE_INVALID: 'ກະລຸນາເລືອກອັດຕາ VAT ທີ່ເປີດໃຊ້ຢູ່',
   FEATURE_NOT_IN_PLAN: 'ແພັກເກດຂອງທ່ານບໍ່ມີ{feature}',
+  ASSISTANT_DISABLED: 'ຜູ້ຊ່ວຍ AI ຍັງບໍ່ໄດ້ຕັ້ງຄ່າໃນລະບົບນີ້',
+  ASSISTANT_RATE_LIMITED: 'ຖາມນ້ອງ PLC ຫຼາຍເກີນໄປແລ້ວ ກະລຸນາລອງໃໝ່ໃນອີກຈັກໜ້ອຍ',
+  ASSISTANT_UPSTREAM: 'ນ້ອງ PLC ຕອບບໍ່ໄດ້ໃນຕອນນີ້ ກະລຸນາລອງໃໝ່',
+  ASSISTANT_TIMEOUT: 'ນ້ອງ PLC ໃຊ້ເວລາຕອບດົນເກີນໄປ ກະລຸນາລອງໃໝ່',
   PLAN_LIMIT_REACHED:
     'ແພັກເກດຂອງທ່ານໃຊ້{limit}ໄດ້ສູງສຸດ {max} (ໃຊ້ແລ້ວ {used})',
   SUBSCRIPTION_INACTIVE: 'ແພັກເກດໝົດອາຍຸແລ້ວ ກະລຸນາຕໍ່ອາຍຸເພື່ອແກ້ໄຂຂໍ້ມູນ',
@@ -108,6 +112,7 @@ export const lo: Record<string, string> = {
   'feature.stockTransfers': 'ການໂອນສິນຄ້າລະຫວ່າງສາຂາ',
   'feature.advancedReports': 'ລາຍງານຂັ້ນສູງ',
   'feature.auditLog': 'ປະຫວັດການໃຊ້ງານ',
+  'feature.aiAssistant': 'ຜູ້ຊ່ວຍ AI (ນ້ອງ PLC)',
   'limit.maxBranches': 'ສາຂາ',
   'limit.maxRegisters': 'ເຄື່ອງຂາຍ',
   'limit.maxUsers': 'ຜູ້ໃຊ້',

@@ -59,6 +59,9 @@ services:
       BILLING_BANK_INFO: ${BILLING_BANK_INFO:-}
       BILLING_PAY_URL: ${BILLING_PAY_URL:-}
       BILLING_WEBHOOK_SECRET: ${BILLING_WEBHOOK_SECRET:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_FALLBACK_MODELS: ${GEMINI_FALLBACK_MODELS:-gemini-3.5-flash,gemini-flash-latest}
     volumes:
       - uploads:/data/uploads
     depends_on:

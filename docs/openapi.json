@@ -1,6 +1,25 @@
 {
   "components": {
     "schemas": {
+      "AssistantStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "reason": {
+            "enum": [
+              "NO_KEY",
+              "PLAN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
       "AuthTokens": {
         "additionalProperties": false,
         "properties": {
@@ -3632,7 +3651,8 @@
                 "lots",
                 "stockTransfers",
                 "advancedReports",
-                "auditLog"
+                "auditLog",
+                "aiAssistant"
               ],
               "type": "string"
             },
@@ -7665,7 +7685,8 @@
                 "lots",
                 "stockTransfers",
                 "advancedReports",
-                "auditLog"
+                "auditLog",
+                "aiAssistant"
               ],
               "type": "string"
             },
@@ -8681,6 +8702,107 @@
         },
         "tags": [
           "App"
+        ]
+      }
+    },
+    "/api/assistant/chat": {
+      "post": {
+        "operationId": "AssistantController_chat",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "locale": {
+                    "enum": [
+                      "lo",
+                      "th",
+                      "en"
+                    ],
+                    "type": "string"
+                  },
+                  "messages": {
+                    "items": {
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "user",
+                            "model"
+                          ],
+                          "type": "string"
+                        },
+                        "text": {
+                          "maxLength": 2000,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 20,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "path": {
+                    "maxLength": 200,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "messages",
+                  "locale"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask the assistant. Server-sent events: delta {text} · products {items[]} · done {} · error {code, message}. Errors before the stream (ASSISTANT_DISABLED 503, ASSISTANT_RATE_LIMITED 429, FEATURE_NOT_IN_PLAN 403) are JSON.",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/api/assistant/status": {
+      "get": {
+        "operationId": "AssistantController_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantStatus"
+                }
+              }
+            },
+            "description": "Success"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Whether the assistant can be used: NO_KEY (server has no Gemini key) or PLAN (plan lacks aiAssistant)",
+        "tags": [
+          "assistant"
         ]
       }
     },
@@ -13551,7 +13673,8 @@
                         "lots",
                         "stockTransfers",
                         "advancedReports",
-                        "auditLog"
+                        "auditLog",
+                        "aiAssistant"
                       ],
                       "type": "string"
                     },
@@ -13732,7 +13855,8 @@
                         "lots",
                         "stockTransfers",
                         "advancedReports",
-                        "auditLog"
+                        "auditLog",
+                        "aiAssistant"
                       ],
                       "type": "string"
                     },
@@ -14434,7 +14558,8 @@
                             "lots",
                             "stockTransfers",
                             "advancedReports",
-                            "auditLog"
+                            "auditLog",
+                            "aiAssistant"
                           ],
                           "type": "string"
                         },
@@ -14454,7 +14579,8 @@
                             "lots",
                             "stockTransfers",
                             "advancedReports",
-                            "auditLog"
+                            "auditLog",
+                            "aiAssistant"
                           ],
                           "type": "string"
                         },

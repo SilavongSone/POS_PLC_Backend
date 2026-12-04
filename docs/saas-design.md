@@ -83,6 +83,7 @@ Plan { code, nameI18n {lo,th,en}, descriptionI18n, priceMonthlyLak, priceYearlyL
 | `stockTransfers` | โอนสินค้าข้ามสาขา |
 | `advancedReports` | กำไร, สินค้าขายดี, ลูกหนี้ตามอายุหนี้, มูลค่าสต็อก |
 | `auditLog` | ดูประวัติการทำงาน (audit log) |
+| `aiAssistant` | ผู้ช่วย AI "ນ້ອງ PLC" (`/assistant/*`) · เปิดให้ Starter, Business, Enterprise (รวมช่วงทดลองของแพ็กเกจเหล่านั้น) · Free ไม่มี |
 
 **แพ็กเกจเริ่มต้น** (ราคาตัวอย่าง แก้ได้)
 

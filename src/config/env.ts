@@ -82,6 +82,25 @@ const envSchema = z.object({
   BILLING_PAY_URL: z.string().optional(),
   /** Shared secret for POST /public/billing/webhook signatures; unset disables the webhook. */
   BILLING_WEBHOOK_SECRET: z.string().min(16).optional(),
+  /** Google AI Studio key for the assistant "ນ້ອງ PLC"; unset = assistant off (NO_KEY). Never logged. */
+  GEMINI_API_KEY: z.string().trim().optional(),
+  /** First model tried by the assistant. */
+  GEMINI_MODEL: z.string().trim().min(1).default('gemini-3.5-flash-lite'),
+  /** Tried in order when Google answers 503/429 (overloaded), comma-separated. */
+  GEMINI_FALLBACK_MODELS: z
+    .string()
+    .default('gemini-3.5-flash,gemini-flash-latest')
+    .transform((v) =>
+      v
+        .split(',')
+        .map((x) => x.trim())
+        .filter(Boolean),
+    ),
+  /** Assistant messages per user per window (in memory, per API instance). */
+  ASSISTANT_USER_LIMIT: z.coerce.number().int().positive().default(30),
+  ASSISTANT_USER_WINDOW_MINUTES: z.coerce.number().int().positive().default(10),
+  /** Assistant messages per company per Lao calendar day (in memory, per API instance). */
+  ASSISTANT_COMPANY_DAILY_LIMIT: z.coerce.number().int().positive().default(500),
   /** Database connections per API instance. */
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(200).default(10),
   /** Any SQL statement running longer than this is cancelled (ms). */

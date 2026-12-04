@@ -17,6 +17,6 @@ import { SuppliersService } from './suppliers.service.js';
     StockQueriesService,
     SuppliersService,
   ],
-  exports: [StockLedgerService],
+  exports: [StockLedgerService, StockQueriesService],
 })
 export class StockModule {}

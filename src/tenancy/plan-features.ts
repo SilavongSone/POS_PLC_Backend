@@ -12,6 +12,8 @@ export const FEATURES = [
   'stockTransfers',
   'advancedReports',
   'auditLog',
+  /** AI assistant "ນ້ອງ PLC" (POST /assistant/chat). */
+  'aiAssistant',
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 
@@ -43,6 +45,7 @@ const STARTER: Feature[] = [
   'creditSales',
   'expenses',
   'taxInvoices',
+  'aiAssistant',
 ];
 const BUSINESS: Feature[] = [
   ...STARTER,
